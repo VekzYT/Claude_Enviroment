@@ -155,7 +155,7 @@ func _on_play_pressed() -> void:
 	Sound.play_ui("ui_click", -5.0)
 	GameState.reset()
 	Sound.set_in_menu(false)
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/open_field.tscn")
 
 func _on_settings_pressed() -> void:
 	Sound.play_ui("ui_click", -5.0)

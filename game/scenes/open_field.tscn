@@ -1,0 +1,140 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/open_field.gd" id="1_field"]
+[ext_resource type="Script" path="res://scripts/field_player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/field_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="4_pause"]
+[ext_resource type="PackedScene" path="res://scenes/settings_panel.tscn" id="5_settings"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.26, 0.45, 0.72, 1)
+sky_horizon_color = Color(0.68, 0.74, 0.78, 1)
+ground_bottom_color = Color(0.16, 0.19, 0.12, 1)
+ground_horizon_color = Color(0.62, 0.68, 0.70, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.9
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.4
+fog_enabled = true
+fog_light_color = Color(0.62, 0.70, 0.76, 1)
+fog_density = 0.0016
+fog_sky_affect = 0.3
+
+[sub_resource type="CapsuleShape3D" id="Capsule_1"]
+radius = 0.4
+height = 1.8
+
+[node name="OpenField" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Field" type="Node3D" parent="."]
+script = ExtResource("1_field")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Capsule_1")
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+current = true
+fov = 75.0
+near = 0.05
+far = 600.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("4_pause")
+
+[node name="Dimmer" type="ColorRect" parent="PauseMenu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+visible = false
+
+[node name="MenuBox" type="Control" parent="PauseMenu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="BoxBorder" type="ColorRect" parent="PauseMenu/MenuBox"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -164.0
+offset_right = 164.0
+offset_bottom = 164.0
+color = Color(0.32, 0.36, 0.26, 1)
+
+[node name="Box" type="ColorRect" parent="PauseMenu/MenuBox/BoxBorder"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -160.0
+offset_right = 160.0
+offset_bottom = 160.0
+color = Color(0.07, 0.08, 0.07, 0.97)
+
+[node name="Content" type="VBoxContainer" parent="PauseMenu/MenuBox/BoxBorder/Box"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -135.0
+offset_right = 130.0
+offset_bottom = 135.0
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="PauseMenu/MenuBox/BoxBorder/Box/Content"]
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+text = "PAUSED"
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/MenuBox/BoxBorder/Box/Content"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 18
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="PauseMenu/MenuBox/BoxBorder/Box/Content"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 18
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/MenuBox/BoxBorder/Box/Content"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 18
+text = "Quit to Main Menu"
+
+[node name="SettingsPanel" parent="PauseMenu" instance=ExtResource("5_settings")]
+visible = false
