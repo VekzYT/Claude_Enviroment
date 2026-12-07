@@ -1,4 +1,4 @@
-# Syfon v2.12.0 — Quiet Hours
+# Syfon v2.13.0 — The Meadow
 
 A first-person survival-horror explorer built for the **Godot Engine** (not a browser/HTML game — it runs as a real desktop application). The setting is a zombie apocalypse, and this release gives it a clock and a reason to hurry.
 
@@ -7,6 +7,37 @@ You wake outside a log cabin in a forest of rolling hills and four mountain mass
 There is a map on the cabin table showing the whole valley, including the three places where people are still living and still trading. The sun rises and sets, the days count up, and **on day 10 they come**.
 
 **Zombies are not in yet** — the countdown is real, the horde is not there to meet it. Everything else is built around its arrival.
+
+## What's new in v2.13.0
+
+The game now opens somewhere else: an open meadow, on foot, with nothing in your hands. It is the new starting point, built up from an empty scene.
+
+**Where things stand:** the forest, the cabin and everything from v2.12 are still in the project (`scenes/main.tscn`) but the title screen's PLAY leads to the meadow, and nothing links the two yet. That join is the next piece of work.
+
+**The meadow.** A 384 m square of rolling grassland ringed by forest, generated from a seed when the scene loads (about a second and a half). Six hand-placed knolls and a hollow sit on top of two layers of noise, so the hills are where they were put rather than wherever the noise fell; the steepest slope is 22°, all of it walkable. A footpath crosses from treeline to treeline, climbing past a big oak on the tallest hill. The ground is a photographed grass texture tinted per square metre — drier on the crests, lusher in the dips, worn to dirt along the path.
+
+The grass itself is three sets of blades streamed in around the camera: a short fine carpet for the first 15 m, a taller set to 34 m, and a coarse one that carries the colour out to 86 m. Each blade takes the colour of the ground under it, leans with a wind that scales with its height, and bends away from your feet. Wildflowers come in drifts. Trees and boulders borrow the forest level's mesh builders, with the meadow's trees assembled from several small crowns on bent limbs so they hold up at close range.
+
+**A body.** Look down and there is someone there: shirt, belt, trousers, boots. The legs walk in step with the footsteps you hear, because both run off the same stride counter. Your forearms and hands sit at the bottom of the view, swing against your legs as you walk, pump when you sprint, come up when you jump and drop out of sight when you look at the sky. An upper arm is stretched between each shoulder and its forearm every frame, so looking down shows a connected arm, and the whole figure — plus a head that is only ever a shadow — casts a shadow on the grass.
+
+**Movement that stays on the ground.** The first version of the field controller had a 1.15 m floaty jump and a slide that gave you speed; both are gone.
+
+| | |
+|---|---|
+| Jog | 3.9 m/s, reached in about 0.3 s |
+| Sprint | 6.4 m/s, forwards only, winds up over half a second |
+| Backing up / sidestepping | 70% / 86% of a jog |
+| Crouch | 1.7 m/s — hold `Ctrl` or tap `C` |
+| Jump | 0.5 m, under half a second in the air, then a beat before you can jump again |
+| Stamina | about 9 s of sprinting; each jump costs some; spent means winded until a third is back |
+
+You cannot steer or gain speed in the air. Hills slow you on the way up (and drain a sprint faster) and give a little back on the way down. Hard landings cost momentum. The body is snapped to the ground over crests, so the only way off it is to jump or step off something — a test that sprints across the hills in ten directions for 140 seconds records zero airborne frames. The camera is moved between physics ticks every rendered frame, so it is smooth at any refresh rate; the head bob is timed to the stride, and the view carries forward over your chest when you look down, the way it does on a real neck.
+
+**A title screen that is the game.** There is no separate menu scene any more. The game boots into the meadow with a second camera running five slow shots — low through the grass toward the oak, a crane up over the hills, an arc round the tree, a walk along the path, a slide past the flowers — behind 2.39:1 letterbox bars, a vignette, light film grain and depth of field, each shot dipping to black before the next. The title tracks in over the first few seconds; PLAY, SETTINGS and QUIT sit under it and work with mouse or keyboard.
+
+PLAY dips to black and you come to lying in the grass: eyelids open on a blurred sky, you sit up, get to your feet, the bars slide away and the controls are yours. Any key cuts the wake-up short. Quitting from the pause menu returns to the title.
+
+For testing, `godot --path game -- --skip-title` starts you on your feet.
 
 ## What's new in v2.12.0
 
@@ -545,7 +576,7 @@ game/
     music/                  # background music loop (see CREDITS.md)
     CREDITS.md               # source + license for every audio file
   scenes/
-    main_menu.tscn         # title screen: Play / Settings / Quit — this is run/main_scene
+    open_field.tscn        # the meadow, the player and the title screen in one scene — this is run/main_scene
     main.tscn             # both areas: lighting/sky, textured walls/floor, trim, tunnel, buildings, pillars, cover walls, crates, barrels, targets, bots, HUD, pause menu
     player.tscn            # FPS controller: capsule body, camera, three kitbashed weapons (sniper/handgun/knife), hit-scan raycast
     target.tscn             # shootable static target
@@ -556,7 +587,11 @@ game/
   ui/
     fonts/                   # Oswald + Barlow Condensed (OFL) and their licences -- see CREDITS.md
   scripts/
-    main_menu.gd             # main menu button wiring
+    open_field.gd            # builds the meadow: heights, ground, sky, clouds, trees, streamed grass, bounds
+    field_player.gd          # the meadow's first-person controller: grounded movement, stamina, stride-timed camera, wake-up
+    field_body.gd            # the body you see: forearms and hands on the camera, torso and walking legs beneath it
+    field_hud.gd             # crosshair dot, stamina line, controls card
+    title_screen.gd          # the cinematic title: menu camera shots, letterbox, PLAY -> wake-up hand-over
     pause_menu.gd             # in-game pause menu (attached to main.tscn's PauseMenu node): freezes the tree, Resume/Settings/Quit
     settings_panel.gd          # slider <-> Settings autoload wiring, shared by both menus
     player.gd               # movement, stamina, mouse-look, inventory + pickups, hand/arm posing and axe grip solve, swinging and chopping, health/death, sound triggers

@@ -1,50 +1,18 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/open_field.gd" id="1_field"]
 [ext_resource type="Script" path="res://scripts/field_player.gd" id="2_player"]
 [ext_resource type="Script" path="res://scripts/field_hud.gd" id="3_hud"]
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="4_pause"]
 [ext_resource type="PackedScene" path="res://scenes/settings_panel.tscn" id="5_settings"]
-
-[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
-sky_top_color = Color(0.26, 0.45, 0.72, 1)
-sky_horizon_color = Color(0.68, 0.74, 0.78, 1)
-ground_bottom_color = Color(0.16, 0.19, 0.12, 1)
-ground_horizon_color = Color(0.62, 0.68, 0.70, 1)
-sun_angle_max = 20.0
-
-[sub_resource type="Sky" id="Sky_1"]
-sky_material = SubResource("Sky_mat")
-
-[sub_resource type="Environment" id="Env_1"]
-background_mode = 2
-sky = SubResource("Sky_1")
-ambient_light_source = 3
-ambient_light_sky_contribution = 0.9
-tonemap_mode = 3
-ssao_enabled = true
-glow_enabled = true
-glow_intensity = 0.4
-fog_enabled = true
-fog_light_color = Color(0.62, 0.70, 0.76, 1)
-fog_density = 0.0016
-fog_sky_affect = 0.3
+[ext_resource type="Script" path="res://scripts/field_body.gd" id="6_body"]
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="7_title"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_1"]
 radius = 0.4
 height = 1.8
 
 [node name="OpenField" type="Node3D"]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_1")
-
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
-light_color = Color(1, 0.95, 0.86, 1)
-light_energy = 1.2
-shadow_enabled = true
-directional_shadow_max_distance = 120.0
 
 [node name="Field" type="Node3D" parent="."]
 script = ExtResource("1_field")
@@ -56,14 +24,19 @@ script = ExtResource("2_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("Capsule_1")
 
-[node name="Head" type="Node3D" parent="Player"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+[node name="Rig" type="Node3D" parent="Player"]
 
-[node name="Camera3D" type="Camera3D" parent="Player/Head"]
-current = true
-fov = 75.0
+[node name="Head" type="Node3D" parent="Player/Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Rig/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.08)
+fov = 72.0
 near = 0.05
-far = 600.0
+far = 7000.0
+
+[node name="Body" type="Node3D" parent="Player/Rig"]
+script = ExtResource("6_body")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_hud")
@@ -138,3 +111,7 @@ text = "Quit to Main Menu"
 
 [node name="SettingsPanel" parent="PauseMenu" instance=ExtResource("5_settings")]
 visible = false
+
+[node name="Title" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("7_title")

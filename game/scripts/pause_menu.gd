@@ -98,4 +98,4 @@ func _on_settings_back() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
 	GameState.reset()
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/open_field.tscn")

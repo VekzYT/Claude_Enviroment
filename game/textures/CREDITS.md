@@ -13,6 +13,8 @@ All assets sourced from [Poly Haven](https://polyhaven.com) (CC0 — public doma
 | `rust_albedo.jpg`, `rust_normal.jpg`, `rust_rough.jpg` | Rusty Metal | https://polyhaven.com/a/rusty_metal |
 | `rock_albedo.jpg`, `rock_normal.jpg`, `rock_rough.jpg` | Rock Face | https://polyhaven.com/a/rock_face |
 | `wood_albedo.jpg`, `wood_normal.jpg`, `wood_rough.jpg` | Wood Planks | https://polyhaven.com/a/wood_planks |
+| `grass_albedo.jpg`, `grass_normal.jpg`, `grass_rough.jpg` | Leafy Grass | https://polyhaven.com/a/leafy_grass |
+| `path_albedo.jpg`, `path_normal.jpg`, `path_rough.jpg` | Grass Path 2 | https://polyhaven.com/a/grass_path_2 |
 
 Downloaded at 1k JPEG resolution (albedo/diffuse, OpenGL-convention normal map, roughness).
 

@@ -6,8 +6,8 @@ config_version=5
 
 [application]
 
-config/name="Syfon v2.12.0 - Quiet Hours"
-run/main_scene="res://scenes/main_menu.tscn"
+config/name="Syfon v2.13.0 - The Meadow"
+run/main_scene="res://scenes/open_field.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 
 [autoload]
